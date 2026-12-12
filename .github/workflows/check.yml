@@ -1,0 +1,24 @@
+# Checks builtins.md with the latest released extension's tag-lsp (`tag-lsp spec --check`).
+name: check builtins.md
+on:
+  push:
+    paths: [builtins.md]
+  pull_request:
+    paths: [builtins.md]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get tag-lsp from the latest release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern 'vsc-tagscript-[0-9]*.vsix' --output ext.zip
+          unzip -q ext.zip 'extension/bin/*' -d ext
+      - name: Check
+        shell: bash
+        run: ./ext/extension/bin/tag-lsp.exe spec --check builtins.md
