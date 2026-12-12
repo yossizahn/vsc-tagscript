@@ -2,9 +2,10 @@
 name: check builtins.md
 on:
   push:
-    paths: [builtins.md]
+    paths: [builtins.md, .github/workflows/check.yml]
   pull_request:
-    paths: [builtins.md]
+    paths: [builtins.md, .github/workflows/check.yml]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
