@@ -14,12 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Get tag-lsp from the latest release
-        shell: bash
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download --repo "$GITHUB_REPOSITORY" --pattern 'vsc-tagscript-[0-9]*.vsix' --output ext.zip
-          mkdir ext && tar -xf ext.zip -C ext extension/bin
+          gh release download --repo $env:GITHUB_REPOSITORY --pattern 'vsc-tagscript-[0-9]*.vsix' --output ext.zip
+          Expand-Archive ext.zip ext
       - name: Check
         shell: bash
         run: ./ext/extension/bin/tag-lsp.exe spec --check builtins.md
